@@ -5,7 +5,7 @@ import { PublicRoutePage, AdminLoginPage } from '../pages/PublicRoutePage';
 import { AdminRoutePage } from '../pages/AdminRoutePage';
 import { DemoStoreProvider } from './store/DemoStoreProvider';
 
-const foundationRoutes = ['about', 'institutions', 'initiatives', 'events', 'gallery', 'videos', 'contact'];
+const foundationRoutes = ['about', 'institutions', 'initiatives', 'sports-management', 'events', 'gallery', 'videos', 'contact'];
 const instituteRoutes = ['about', 'courses', 'events', 'gallery', 'videos', 'contact'];
 const adminRoutes = ['institutions', 'events', 'registrations', 'programmes', 'media', 'content', 'enquiries', 'reports', 'users', 'settings'];
 

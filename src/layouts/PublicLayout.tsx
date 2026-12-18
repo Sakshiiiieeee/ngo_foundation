@@ -43,7 +43,7 @@ export function PublicLayout({ institutionIndex }: PublicLayoutProps) {
       <header className="site-header">
         <NavLink className="brand" to={isFoundation ? '/' : config.basePath} onClick={() => setMenuOpen(false)}>
           <img className={`brand__logo${isFoundation ? ' brand__logo--foundation' : ''}`} src={config.logo} alt={config.logoAlt} />
-          <span><strong>{institution.name}</strong><small>{isFoundation ? 'LEARNING · SKILLS · COMMUNITY' : 'A FOUNDATION INITIATIVE'}</small></span>
+          <span><strong>{isFoundation ? 'ABHIDNYA' : institution.name}</strong><small>{isFoundation ? 'FOUNDATION' : 'A FOUNDATION INITIATIVE'}</small></span>
         </NavLink>
         <button className="icon-button menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}

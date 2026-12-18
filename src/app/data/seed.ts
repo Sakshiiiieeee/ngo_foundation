@@ -1,4 +1,5 @@
 import type { DemoStore, EventRecord, ProgrammeRecord } from '../models';
+import { foundationPhotos } from './photographs';
 
 const now = new Date().toISOString();
 const eventSeeds: Array<Omit<EventRecord, 'createdAt' | 'attendanceCount'> & { createdAt?: string }> = [
@@ -14,6 +15,7 @@ const eventSeeds: Array<Omit<EventRecord, 'createdAt' | 'attendanceCount'> & { c
   { id:'evt-foundation-04', institutionId:'foundation', slug:'proposed-community-session', title:'Proposed Community Session', category:'Community workshop', startsAt:'2027-05-16T10:00:00+05:30', venue:'To be confirmed', description:'Unpublished sample event. It remains hidden from public event listings.', capacity:25, publication:'draft', status:'closed' },
   { id:'evt-infotech-04', institutionId:'sanas-infotech', slug:'technology-awareness-day', title:'Technology Awareness Day', category:'Technology', startsAt:'2027-04-18T10:00:00+05:30', venue:'To be confirmed', description:'Cancelled sample event used to demonstrate registration safeguards.', capacity:25, publication:'published', status:'cancelled' },
   { id:'evt-institute-04', institutionId:'sanas-institute', slug:'sample-session-archived', title:'Sample Archived Session', category:'Learning workshop', startsAt:'2026-07-11T10:00:00+05:30', venue:'Pune · sample venue', description:'An archived sample event record.', capacity:25, publication:'archived', status:'closed' },
+  { id:'evt-foundation-sports', institutionId:'foundation', slug:'sports-management-development-programme', title:'Sports Management & Development Programme', category:'Sports Management', startsAt:'', eventPeriod:'past', venue:'To be confirmed', description:'An initiative focused on introducing sports management concepts, encouraging teamwork, developing leadership abilities and promoting organised sports activities.', capacity:0, publication:'published', status:'closed' },
 ];
 
 const programmes: ProgrammeRecord[] = [
@@ -28,7 +30,8 @@ const programmes: ProgrammeRecord[] = [
   { id:'initiative-workshops', institutionId:'foundation', createdAt:now, type:'initiative', slug:'community-workshops', title:'Community Workshops', category:'Proposed category', description:'A proposed category for local learning sessions and community conversations.', duration:'', mode:'', publication:'published', topics:[] },
 ];
 
-const imagePaths = Array.from({length:24}, (_, index) => `/media/sample-${String(index+1).padStart(2,'0')}.svg`);
+const imagePaths = foundationPhotos.map((photo) => photo.src);
+const albumCovers = [0, 3, 2, 1, 3, 8];
 
 export function createSeedStore(): DemoStore {
   return {
@@ -53,13 +56,14 @@ export function createSeedStore(): DemoStore {
     albums:Array.from({length:6},(_,index)=>{
       const entity=['foundation','sanas-infotech','sanas-institute'][index%3] as DemoStore['institutions'][number]['id'];
       const names=['Community learning moments','Digital skills workshop','Learning pathways','Education conversations','Technology in practice','Skills discovery'];
-      return { id:`album-demo-${index+1}`, institutionId:entity, createdAt:now, slug:names[index].toLowerCase().replaceAll(' ','-'), title:names[index], description:'Illustrative sample media artwork; this is not a photograph of an actual event.', category:'Sample media', eventId:'', images:imagePaths.slice(index*4,index*4+4), publication:'published' as const };
+      const coverIndex=albumCovers[index];
+      return { id:`album-demo-${index+1}`, institutionId:entity, createdAt:now, slug:names[index].toLowerCase().replaceAll(' ','-'), title:names[index], description:'Photographs supplied for this website. Organisational and event provenance has not been independently confirmed.', category:index===1||index===4?'Technology training':'Education and community', eventId:'', images:Array.from({length:4},(_,offset)=>imagePaths[(coverIndex+offset)%imagePaths.length]), publication:'published' as const };
     }),
     videos:[{
       id:'video-skill-india-anthem', institutionId:'foundation', createdAt:now,
       slug:'skill-india-anthem', title:'Skill India Anthem',
       description:'External educational resource from MSDE Skill India. This video was not produced by ABHIDNYA FOUNDATION or Sanas Institute of Technology & Skill Development.',
-      category:'External educational resource', eventId:'',
+      category:'External educational resource', eventId:'', availability:'unverified',
       youtubeUrl:'https://www.youtube.com/watch?v=8pPm7Y9PyGk',
       channel:'MSDE Skill India', duration:'Approx. 2 min 31 sec', featured:true, publication:'published',
     }],
@@ -69,6 +73,6 @@ export function createSeedStore(): DemoStore {
       { id:'user-demo-3', institutionId:'sanas-institute', name:'Demo Institute Admin', email:'institute.demo@example.test', role:'Institution Admin', createdAt:now },
     ],
     activity:[{ id:'activity-seed', label:'Demo workspace initialized', institutionId:'foundation', createdAt:now }],
-    content:{ headline:'Every skill holds a possibility.', introduction:'A foundation for learning, skill development and community initiatives. Discover the people and pathways shaping what comes next.', ctaText:'Explore our work', ctaPath:'/initiatives', announcement:'DEMO DATA · Illustrative content pending client approval', featuredEventId:'evt-foundation-01', featuredAlbumId:'album-demo-1', featuredVideoId:'video-skill-india-anthem' },
+    content:{ headline:'Together, We Create a Better Tomorrow.', introduction:'Learn. Build. Belong. Empowering communities through education, opportunity and collective action.', ctaText:'Join Our Mission', ctaPath:'/contact', announcement:'DEMO DATA · Illustrative content pending client approval', featuredEventId:'evt-foundation-01', featuredAlbumId:'album-demo-1', featuredVideoId:'video-skill-india-anthem' },
   };
 }

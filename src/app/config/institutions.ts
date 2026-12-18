@@ -49,6 +49,7 @@ export const foundationNavigation = [
   { label: 'About', path: '/about' },
   { label: 'Our institutions', path: '/institutions' },
   { label: 'Initiatives', path: '/initiatives' },
+  { label: 'Sports Management', path: '/sports-management' },
   { label: 'Events', path: '/events' },
   { label: 'Gallery', path: '/gallery' },
   { label: 'Videos', path: '/videos' },

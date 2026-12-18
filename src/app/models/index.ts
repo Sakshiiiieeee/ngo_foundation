@@ -19,9 +19,9 @@ export interface InstitutionProfile {
   socialLinks: { website: string; instagram: string; facebook: string; youtube: string };
 }
 export interface EventRecord extends DemoRecord {
-  slug: string; title: string; category: string; startsAt: string; endsAt?: string;
+  slug: string; title: string; category: string; startsAt?: string; endsAt?: string;
   venue: string; description: string; capacity: number; publication: PublicationStatus;
-  status: EventStatus; attendanceCount: number;
+  status: EventStatus; attendanceCount: number; eventPeriod?: 'upcoming' | 'past';
 }
 export interface RegistrationRecord extends DemoRecord {
   reference: string; eventId: string; fullName: string; contact: string; city: string;
@@ -42,7 +42,7 @@ export interface AlbumRecord extends DemoRecord {
 export interface VideoRecord extends DemoRecord {
   slug: string; title: string; description: string; category: string; eventId: string;
   youtubeUrl: string; featured: boolean; publication: PublicationStatus;
-  channel?: string; duration?: string;
+  channel?: string; duration?: string; availability?: 'verified' | 'unverified';
 }
 export interface DemoUser extends DemoRecord { name: string; email: string; role: 'Super Admin' | 'Institution Admin'; }
 export interface ActivityRecord { id: string; label: string; createdAt: string; institutionId: InstitutionId }
